@@ -56,26 +56,48 @@ let detailList = [],
   detailIdx = 0,
   photoIdx = 0;
 
-function openDetail(id) {
+// Sincroniza o detalhe com a URL (#produto=<id>): link direto por modelo
+// e botão voltar/avançar do navegador abrindo e fechando a tela.
+const productFromHash = () => {
+  if (!location.hash.startsWith("#produto=")) return null;
+  const id = location.hash.slice(9);
+  return PRODUCTS.some((p) => p.id === id) ? id : null;
+};
+
+function openDetail(id, push = true) {
   const p = PRODUCTS.find((x) => x.id === id);
+  if (!p) return;
   detailList = typeProducts(p.type);
   detailIdx = Math.max(0, detailList.findIndex((x) => x.id === id));
   photoIdx = 0;
   renderDetail();
   $("#detail").hidden = false;
   document.body.style.overflow = "hidden";
+  if (push && productFromHash() !== id) history.pushState(null, "", `#produto=${id}`);
 }
 
-const closeDetail = () => {
+const closeDetail = (back = true) => {
+  if ($("#detail").hidden) return;
   $("#detail").hidden = true;
   document.body.style.overflow = "";
+  if (back && productFromHash()) history.back();
 };
 
 const navDetail = (dir) => {
   detailIdx = (detailIdx + dir + detailList.length) % detailList.length;
   photoIdx = 0;
   renderDetail();
+  history.replaceState(null, "", `#produto=${detailList[detailIdx].id}`);
 };
+
+// Botão voltar/avançar e edição manual do hash mantêm o detalhe em sincronia
+const syncFromHash = () => {
+  const id = productFromHash();
+  if (id) openDetail(id, false);
+  else closeDetail(false);
+};
+window.addEventListener("popstate", syncFromHash);
+window.addEventListener("hashchange", syncFromHash);
 
 function renderDetail() {
   const p = detailList[detailIdx];
@@ -325,3 +347,11 @@ $("#year").textContent = new Date().getFullYear();
 renderCollection(currentType);
 renderBuilder();
 setDefaults();
+
+// URL já veio com #produto=<id>: abre o detalhe e prepara o "voltar" para a coleção
+const initialId = productFromHash();
+if (initialId) {
+  history.replaceState(null, "", location.pathname + location.search);
+  history.pushState(null, "", `#produto=${initialId}`);
+}
+syncFromHash();
