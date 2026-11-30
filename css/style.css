@@ -335,8 +335,25 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--border); font: inherit; font-weight: 600; }
 .btn--ghost:hover { background: var(--surface); border-color: var(--accent); }
 
+/* Contato */
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; }
+.contact__list { list-style: none; margin-top: 24px; }
+.contact__list li {
+  display: flex; gap: 24px; padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact__list li:last-child { border-bottom: 0; }
+.contact__list strong { min-width: 96px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); padding-top: 2px; }
+.contact__list span, .contact__list a { color: var(--muted); }
+.contact__list a:hover { color: var(--accent); }
+.contact__map iframe {
+  width: 100%; height: 100%; min-height: 320px;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+
 /* Footer */
-.footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+.footer p + p { margin-top: 4px; }
 
 /* Lightbox */
 .lightbox {
@@ -355,6 +372,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 @media (max-width: 960px) {
   .collection { grid-template-columns: 1fr; gap: 32px; }
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__map iframe { min-height: 280px; }
   .detail__inner { grid-template-columns: 1fr; padding: 72px 72px 48px; }
   .configurator__grid { grid-template-columns: minmax(0, 1fr); }
   .viewer { position: relative; top: 0; height: auto; padding: 32px 24px 24px 88px; }
