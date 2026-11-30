@@ -2,6 +2,9 @@
 const WHATSAPP = "5500000000000";
 
 // Catálogo de relógios prontos. Edite nomes e preços à vontade.
+// A tela de detalhe mostra todas as fotos do modelo: enquanto só houver uma,
+// são geradas fotos placeholder. Para usar fotos reais, adicione ao produto:
+// imgs: ["img/Ready Watches/foto1.png", "img/Ready Watches/foto2.png", ...]
 const R = "img/Ready Watches";
 
 const PRODUCTS = [

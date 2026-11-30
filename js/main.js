@@ -5,49 +5,129 @@ const optName = (o) => tn(`opt.${o.id}`, o.name);
 const stepTitle = (s) => tn(`step.${s.id}.title`, s.title);
 const groupLabel = (g) => tn(`group.${g.key}`, g.label);
 
-// ---------- Catálogo ----------
-let currentFilter = "todos";
-function renderGrid(filter = "todos") {
-  currentFilter = filter;
-  const items = PRODUCTS.filter((p) => filter === "todos" || p.type === filter);
-  $("#grid").innerHTML = items.length
-    ? items
+// ---------- Catálogo por tipo ----------
+let currentType = "militar";
+const typeProducts = (type) => PRODUCTS.filter((p) => p.type === type);
+const feats = (type) => [1, 2, 3, 4].map((i) => t(`type.${type}.c${i}`));
+
+function renderCollection(type) {
+  currentType = type;
+  $("#collection").innerHTML = `
+    <div class="collection__info">
+      <h3>${t(`type.${type}`)}</h3>
+      <p>${t(`type.${type}.desc`)}</p>
+      <h4>${t("detail.features")}</h4>
+      <ul>${feats(type).map((f) => `<li>${f}</li>`).join("")}</ul>
+    </div>
+    <div class="collection__imgs">
+      ${typeProducts(type)
+        .slice(0, 2)
         .map(
           (p) => `
-      <article class="card" data-id="${p.id}">
-        <div class="card__img"><img src="${src(p)}" alt="${p.name}" loading="lazy" /></div>
-        <div class="card__body">
-          <span class="tag">${t(`type.${p.type}`)}</span>
-          <h3>${p.name}</h3>
-          <p class="price">${p.price ? brl(p.price) : t("price.consult")}</p>
-        </div>
-      </article>`
+        <button class="collection__card" data-id="${p.id}">
+          <img src="${src(p)}" alt="${p.name}" loading="lazy" />
+          <span>${p.name}</span>
+        </button>`
         )
-        .join("")
-    : `<p class="grid__empty">${t("grid.empty", { type: filter === "todos" ? "" : " " + t(`type.${filter}`) })}</p>`;
+        .join("")}
+    </div>`;
 }
 
 document.querySelectorAll(".filter").forEach((btn) =>
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    renderGrid(btn.dataset.filter);
+    renderCollection(btn.dataset.filter);
   })
 );
 
-// ---------- Lightbox ----------
-$("#grid").addEventListener("click", (e) => {
-  const card = e.target.closest(".card");
-  if (!card) return;
-  const p = PRODUCTS.find((x) => x.id === card.dataset.id);
-  $("#lightbox-img").src = src(p);
-  $("#lightbox-caption").textContent = p.name;
+// ---------- Detalhe do modelo ----------
+// Enquanto as fotos de outros ângulos não existem, gera placeholders SVG.
+// Para usar fotos reais, adicione imgs: ["foto1.png", "foto2.png", ...] ao produto em data.js.
+const uri = (s) => (s.startsWith("data:") ? s : encodeURI(s));
+const ph = (label) =>
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#14171a"/><text x="200" y="205" fill="#596068" font-family="sans-serif" font-size="17" text-anchor="middle">${label}</text></svg>`
+  );
+const photosOf = (p) => p.imgs ?? [p.img, ph(`${p.name} — ${t("detail.placeholder", { n: 2 })}`), ph(`${p.name} — ${t("detail.placeholder", { n: 3 })}`)];
+
+let detailList = [],
+  detailIdx = 0,
+  photoIdx = 0;
+
+function openDetail(id) {
+  const p = PRODUCTS.find((x) => x.id === id);
+  detailList = typeProducts(p.type);
+  detailIdx = Math.max(0, detailList.findIndex((x) => x.id === id));
+  photoIdx = 0;
+  renderDetail();
+  $("#detail").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+const closeDetail = () => {
+  $("#detail").hidden = true;
+  document.body.style.overflow = "";
+};
+
+const navDetail = (dir) => {
+  detailIdx = (detailIdx + dir + detailList.length) % detailList.length;
+  photoIdx = 0;
+  renderDetail();
+};
+
+function renderDetail() {
+  const p = detailList[detailIdx];
+  const photos = photosOf(p);
+  $("#detail-img").src = uri(photos[photoIdx]);
+  $("#detail-img").alt = p.name;
+  $("#detail-photos").innerHTML = photos
+    .map((f, i) => `<button class="thumb ${i === photoIdx ? "active" : ""}" data-photo="${i}"><img src="${uri(f)}" alt="" /></button>`)
+    .join("");
+  $("#detail-tag").textContent = t(`type.${p.type}`);
+  $("#detail-name").textContent = p.name;
+  $("#detail-desc").textContent = t(`type.${p.type}.desc`);
+  $("#detail-feats").innerHTML = feats(p.type).map((f) => `<li>${f}</li>`).join("");
+  $("#detail-quote").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("wa.quote", { name: p.name }))}`;
+}
+
+const openLightbox = (source, caption) => {
+  $("#lightbox-img").src = source;
+  $("#lightbox-caption").textContent = caption;
   $("#lightbox").hidden = false;
+};
+
+$("#collection").addEventListener("click", (e) => {
+  const card = e.target.closest(".collection__card");
+  if (card) openDetail(card.dataset.id);
 });
+$("#detail-close").addEventListener("click", closeDetail);
+$("#detail-prev").addEventListener("click", () => navDetail(-1));
+$("#detail-next").addEventListener("click", () => navDetail(1));
+$("#detail").addEventListener("click", (e) => e.target === $("#detail") && closeDetail());
+$("#detail-photos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-photo]");
+  if (b) {
+    photoIdx = +b.dataset.photo;
+    renderDetail();
+  }
+});
+$("#detail-img").addEventListener("click", () => openLightbox($("#detail-img").src, detailList[detailIdx].name));
+
 $("#lightbox").addEventListener("click", (e) => {
   if (e.target.id !== "lightbox-img") $("#lightbox").hidden = true;
 });
-document.addEventListener("keydown", (e) => e.key === "Escape" && ($("#lightbox").hidden = true));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (!$("#lightbox").hidden) $("#lightbox").hidden = true;
+    else if (!$("#detail").hidden) closeDetail();
+  }
+  if (!$("#detail").hidden && $("#lightbox").hidden) {
+    if (e.key === "ArrowLeft") navDetail(-1);
+    if (e.key === "ArrowRight") navDetail(1);
+  }
+});
 
 // ---------- Monte o seu relógio ----------
 const GROUPS = BUILDER_STEPS.flatMap((step, si) => step.groups.map((g) => ({ ...g, step, si, key: `${step.id}.${g.id}` })));
@@ -235,12 +315,13 @@ paintToggle();
 
 // ---------- Idioma ----------
 document.addEventListener("langchange", () => {
-  renderGrid(currentFilter);
+  renderCollection(currentType);
+  if (!$("#detail").hidden) renderDetail();
   renderBuilder();
   update();
 });
 
 $("#year").textContent = new Date().getFullYear();
-renderGrid();
+renderCollection(currentType);
 renderBuilder();
 setDefaults();

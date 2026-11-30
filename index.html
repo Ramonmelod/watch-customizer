@@ -50,12 +50,11 @@
     <div class="container">
       <h2 data-i18n="catalog.title">Produtos</h2>
       <div class="filters">
-        <button class="filter active" data-filter="todos" data-i18n="filter.all">Todos</button>
-        <button class="filter" data-filter="militar" data-i18n="type.militar">Militar</button>
+        <button class="filter active" data-filter="militar" data-i18n="type.militar">Militar</button>
         <button class="filter" data-filter="classic" data-i18n="type.classic">Classic</button>
         <button class="filter" data-filter="diver" data-i18n="type.diver">Diver</button>
       </div>
-      <div id="grid" class="grid"></div>
+      <div id="collection" class="collection"></div>
     </div>
   </section>
 
@@ -123,6 +122,26 @@
       <p>Grand Rodolf &copy; <span id="year"></span> · <span data-i18n="footer.tag">Relógios personalizados</span></p>
     </div>
   </footer>
+
+  <!-- Tela de detalhamento do modelo -->
+  <div id="detail" class="detail" hidden>
+    <button id="detail-close" class="detail__close" aria-label="Voltar" data-i18n-aria="detail.back">&times;</button>
+    <button id="detail-prev" class="detail__arrow detail__arrow--prev" aria-label="Modelo anterior" data-i18n-aria="detail.prev"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
+    <button id="detail-next" class="detail__arrow detail__arrow--next" aria-label="Próximo modelo" data-i18n-aria="detail.next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
+    <div class="detail__inner">
+      <div class="detail__gallery">
+        <div class="detail__main"><img id="detail-img" alt="" /></div>
+        <div id="detail-photos" class="detail__photos"></div>
+      </div>
+      <div class="detail__info">
+        <span class="tag" id="detail-tag"></span>
+        <h2 id="detail-name" class="serif"></h2>
+        <p id="detail-desc" class="muted"></p>
+        <ul id="detail-feats" class="detail__feats"></ul>
+        <a id="detail-quote" class="btn" target="_blank" rel="noopener" data-i18n="detail.quote">Pedir orçamento</a>
+      </div>
+    </div>
+  </div>
 
   <div id="lightbox" class="lightbox" hidden>
     <button class="lightbox__close" aria-label="Fechar" data-i18n-aria="lightbox.close">&times;</button>
