@@ -78,12 +78,15 @@ a { color: inherit; text-decoration: none; }
   font-size: 1.1rem; cursor: pointer; transition: border-color 0.2s;
 }
 .theme-toggle:hover { border-color: var(--accent); }
-.lang-select {
-  height: 38px; border-radius: 999px; padding: 0 10px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  font: inherit; font-size: 0.85rem; cursor: pointer; transition: border-color 0.2s;
+.lang-switch { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+.lang-switch span { color: var(--border); }
+.lang-switch button {
+  background: none; border: none; padding: 0;
+  color: var(--muted); font: inherit; font-size: 0.85rem;
+  cursor: pointer; transition: color 0.2s;
 }
-.lang-select:hover { border-color: var(--accent); }
+.lang-switch button:hover { color: var(--accent); }
+.lang-switch button.active { color: var(--accent); font-weight: 600; }
 
 /* Hero */
 .hero {

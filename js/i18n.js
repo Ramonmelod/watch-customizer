@@ -210,8 +210,7 @@ function applyI18n() {
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   document.querySelectorAll("[data-i18n-title]").forEach((el) => el.setAttribute("title", t(el.dataset.i18nTitle)));
-  const sel = document.getElementById("lang-select");
-  if (sel) sel.value = LANG;
+  document.querySelectorAll("#lang-switch [data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === LANG));
 }
 
 function setLang(l) {
@@ -222,5 +221,8 @@ function setLang(l) {
   document.dispatchEvent(new Event("langchange"));
 }
 
-document.getElementById("lang-select")?.addEventListener("change", (e) => setLang(e.target.value));
+document.getElementById("lang-switch")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lang]");
+  if (b) setLang(b.dataset.lang);
+});
 applyI18n();
