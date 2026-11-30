@@ -22,11 +22,16 @@
       </a>
       <div class="header__right">
         <nav class="nav">
-          <a href="#catalogo">Catálogo</a>
-          <a href="#monte" style="display:none">Monte o seu</a>
-          <a href="#contato">Contato</a>
+          <a href="#catalogo" data-i18n="nav.catalog">Catálogo</a>
+          <a href="#monte" style="display:none" data-i18n="nav.build">Monte o seu</a>
+          <a href="#contato" data-i18n="nav.contact">Contato</a>
         </nav>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema"></button>
+        <select id="lang-select" class="lang-select" aria-label="Idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema" data-i18n-aria="theme.toggle"></button>
       </div>
     </div>
   </header>
@@ -35,21 +40,21 @@
     <div class="container">
       <img class="hero__logo logo-img--light" src="img/logo-light.png" alt="Grand Rodolf" />
       <img class="hero__logo logo-img--dark" src="img/logo-dark.png" alt="Grand Rodolf" />
-      <h1>Seu relógio, do seu jeito.</h1>
-      <p>Modelos prontos, montados por especialistas.</p>
-      <a href="#monte" class="btn" style="display:none">Começar a montar</a>
-      <a href="#catalogo" class="btn">Ver catálogo</a>
+      <h1 data-i18n="hero.title">Seu relógio, do seu jeito.</h1>
+      <p data-i18n="hero.sub">Modelos prontos, montados por especialistas.</p>
+      <a href="#monte" class="btn" style="display:none" data-i18n="hero.start">Começar a montar</a>
+      <a href="#catalogo" class="btn" data-i18n="hero.catalog">Ver catálogo</a>
     </div>
   </section>
 
   <section id="catalogo" class="section">
     <div class="container">
-      <h2>Catálogo</h2>
+      <h2 data-i18n="catalog.title">Catálogo</h2>
       <div class="filters">
-        <button class="filter active" data-filter="todos">Todos</button>
-        <button class="filter" data-filter="militar">Militar</button>
-        <button class="filter" data-filter="classic">Classic</button>
-        <button class="filter" data-filter="diver">Diver</button>
+        <button class="filter active" data-filter="todos" data-i18n="filter.all">Todos</button>
+        <button class="filter" data-filter="militar" data-i18n="type.militar">Militar</button>
+        <button class="filter" data-filter="classic" data-i18n="type.classic">Classic</button>
+        <button class="filter" data-filter="diver" data-i18n="type.diver">Diver</button>
       </div>
       <div id="grid" class="grid"></div>
     </div>
@@ -60,10 +65,10 @@
     <div class="configurator__grid">
       <div class="viewer">
         <div class="viewer__tools">
-          <button id="tool-zoom" class="tool" title="Ampliar" aria-label="Ampliar">
+          <button id="tool-zoom" class="tool" title="Ampliar" aria-label="Ampliar" data-i18n-title="tool.zoom" data-i18n-aria="tool.zoom">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" /></svg>
           </button>
-          <button id="tool-reset" class="tool" title="Restaurar modelo padrão" aria-label="Restaurar modelo padrão">
+          <button id="tool-reset" class="tool" title="Restaurar modelo padrão" aria-label="Restaurar modelo padrão" data-i18n-title="tool.reset" data-i18n-aria="tool.reset">
             <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
           </button>
         </div>
@@ -73,17 +78,17 @@
           <div id="viewer-empty" class="viewer__empty">
             <img class="logo-img--light" src="img/logo-light.png" alt="" />
             <img class="logo-img--dark" src="img/logo-dark.png" alt="" />
-            <p>Escolha as peças para começar</p>
+            <p data-i18n="viewer.empty">Escolha as peças para começar</p>
           </div>
         </div>
 
         <div id="viewer-thumbs" class="viewer__thumbs"></div>
-        <p class="viewer__hint">Clique numa peça para trocá-la · clique no relógio para ampliar</p>
+        <p class="viewer__hint" data-i18n="viewer.hint">Clique numa peça para trocá-la · clique no relógio para ampliar</p>
       </div>
 
       <div class="config">
-        <h2 class="serif">Monte o seu relógio</h2>
-        <p class="muted">Escolha cada detalhe e crie um modelo único, do seu jeito.</p>
+        <h2 class="serif" data-i18n="config.title">Monte o seu relógio</h2>
+        <p class="muted" data-i18n="config.sub">Escolha cada detalhe e crie um modelo único, do seu jeito.</p>
         <ol id="stepper" class="stepper"></ol>
         <div id="steps"></div>
       </div>
@@ -93,13 +98,13 @@
       <div class="buildbar__inner">
         <div id="bar-watch" class="buildbar__thumb watch"></div>
         <div class="buildbar__info">
-          <strong class="serif">Seu relógio</strong>
+          <strong class="serif" data-i18n="buildbar.title">Seu relógio</strong>
           <ul id="bar-list" class="buildbar__list"></ul>
         </div>
         <p id="bar-total" class="buildbar__total"></p>
         <div class="buildbar__actions">
-          <button id="bar-clear" class="btn btn--ghost">Limpar</button>
-          <a id="bar-next" class="btn" target="_blank" rel="noopener">Próximo passo →</a>
+          <button id="bar-clear" class="btn btn--ghost" data-i18n="buildbar.clear">Limpar</button>
+          <a id="bar-next" class="btn" target="_blank" rel="noopener" data-i18n="bar.next">Próximo passo →</a>
         </div>
       </div>
     </div>
@@ -107,16 +112,17 @@
 
   <footer id="contato" class="footer">
     <div class="container">
-      <p>Grand Rodolf &copy; <span id="year"></span> · Relógios personalizados</p>
+      <p>Grand Rodolf &copy; <span id="year"></span> · <span data-i18n="footer.tag">Relógios personalizados</span></p>
     </div>
   </footer>
 
   <div id="lightbox" class="lightbox" hidden>
-    <button class="lightbox__close" aria-label="Fechar">&times;</button>
+    <button class="lightbox__close" aria-label="Fechar" data-i18n-aria="lightbox.close">&times;</button>
     <img id="lightbox-img" alt="" />
     <p id="lightbox-caption"></p>
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

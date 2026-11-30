@@ -1,10 +1,14 @@
 const $ = (sel) => document.querySelector(sel);
 const src = (p) => encodeURI(p.img);
-const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const label = { militar: "Militar", classic: "Classic", diver: "Diver" };
+const brl = (v) => v.toLocaleString(LOCALES[LANG], { style: "currency", currency: "BRL" });
+const optName = (o) => tn(`opt.${o.id}`, o.name);
+const stepTitle = (s) => tn(`step.${s.id}.title`, s.title);
+const groupLabel = (g) => tn(`group.${g.key}`, g.label);
 
 // ---------- Catálogo ----------
+let currentFilter = "todos";
 function renderGrid(filter = "todos") {
+  currentFilter = filter;
   const items = PRODUCTS.filter((p) => filter === "todos" || p.type === filter);
   $("#grid").innerHTML = items.length
     ? items
@@ -13,14 +17,14 @@ function renderGrid(filter = "todos") {
       <article class="card" data-id="${p.id}">
         <div class="card__img"><img src="${src(p)}" alt="${p.name}" loading="lazy" /></div>
         <div class="card__body">
-          <span class="tag">${label[p.type]}</span>
+          <span class="tag">${t(`type.${p.type}`)}</span>
           <h3>${p.name}</h3>
-          <p class="price">${p.price ? brl(p.price) : "Sob consulta"}</p>
+          <p class="price">${p.price ? brl(p.price) : t("price.consult")}</p>
         </div>
       </article>`
         )
         .join("")
-    : `<p class="grid__empty">Nenhum relógio ${label[filter] ?? ""} disponível no momento. Novos modelos em breve — fale conosco para encomendar o seu.</p>`;
+    : `<p class="grid__empty">${t("grid.empty", { type: filter === "todos" ? "" : " " + t(`type.${filter}`) })}</p>`;
 }
 
 document.querySelectorAll(".filter").forEach((btn) =>
@@ -57,16 +61,16 @@ const CHEVRON = `<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>`;
 function optionHTML(g, o) {
   const visual = g.kind === "image" ? `<span class="opt__img"><img src="${src(o)}" alt="" loading="lazy" /></span>` : "";
   const price = o.price ? `<span class="opt__price">+ ${brl(o.price)}</span>` : "";
-  return `<button class="opt opt--${g.kind}" data-key="${g.key}" data-id="${o.id}" title="${o.name}">
-      ${visual}<span class="opt__label">${o.name}</span>${g.kind === "image" ? price : ""}
+  return `<button class="opt opt--${g.kind}" data-key="${g.key}" data-id="${o.id}" title="${optName(o)}">
+      ${visual}<span class="opt__label">${optName(o)}</span>${g.kind === "image" ? price : ""}
     </button>`;
 }
 
 function groupHTML(g) {
   const opts = `<div class="opts opts--${g.kind} ${g.zoom ? "opts--zoom" : ""}">${g.options.map((o) => optionHTML(g, o)).join("")}</div>`;
   return `<div class="group ${g.wide ? "group--wide" : ""}">
-      <h4>${g.label}</h4>
-      ${g.kind === "image" ? `<div class="carousel">${opts}<button class="carousel__next" aria-label="Mais opções">${CHEVRON}</button></div>` : opts}
+      <h4>${groupLabel(g)}</h4>
+      ${g.kind === "image" ? `<div class="carousel">${opts}<button class="carousel__next" aria-label="${t("carousel.more")}">${CHEVRON}</button></div>` : opts}
     </div>`;
 }
 
@@ -98,20 +102,20 @@ const watchHTML = () =>
       const o = state[g.key];
       const [x, y, k] = fit(g, o);
       const t = `transform:translate(${(x * 100).toFixed(3)}%,${((y * 200) / 3).toFixed(3)}%) scale(${k.toFixed(4)})`;
-      return `<img src="${src(o)}" alt="${o.name}" style="z-index:${g.layer};${t}" />`;
+      return `<img src="${src(o)}" alt="${optName(o)}" style="z-index:${g.layer};${t}" />`;
     })
     .join("");
 
 function renderBuilder() {
   $("#stepper").innerHTML = BUILDER_STEPS.map(
-    (s, i) => `<li><button class="stepper__item" data-step="${i}"><span class="stepper__num">${i + 1}</span>${s.title}</button></li>`
+    (s, i) => `<li><button class="stepper__item" data-step="${i}"><span class="stepper__num">${i + 1}</span>${stepTitle(s)}</button></li>`
   ).join(`<li class="stepper__sep" aria-hidden="true">${CHEVRON}</li>`);
 
   $("#steps").innerHTML = BUILDER_STEPS.map(
     (s, i) => `
     <article class="step open" id="step-${s.id}" data-step="${i}">
       <header class="step__head">
-        <div><h3 class="serif">${i + 1}. ${s.title}</h3><p class="muted">${s.desc}</p></div>
+        <div><h3 class="serif">${i + 1}. ${stepTitle(s)}</h3><p class="muted">${tn(`step.${s.id}.desc`, s.desc)}</p></div>
         <span class="step__chev">${CHEVRON}</span>
       </header>
       <div class="step__body"><div class="groups">${GROUPS.filter((g) => g.si === i).map(groupHTML).join("")}</div></div>
@@ -143,27 +147,27 @@ function update() {
   $("#viewer-thumbs").innerHTML = [...layers]
     .sort((a, b) => a.si - b.si)
     .map(
-      (g) => `<button class="thumb ${g.zoom ? "thumb--zoom" : ""}" data-step="${g.si}" title="${g.step.title}: ${state[g.key].name}">
+      (g) => `<button class="thumb ${g.zoom ? "thumb--zoom" : ""}" data-step="${g.si}" title="${stepTitle(g.step)}: ${optName(state[g.key])}">
         <img src="${src(state[g.key])}" alt="" /></button>`
     )
     .join("");
 
   // Barra de resumo
   const chosen = GROUPS.filter((g) => state[g.key]);
-  const text = (g) => (g.prefix ? `${g.prefix} ${state[g.key].name.toLowerCase()}` : state[g.key].name);
-  $("#bar-list").innerHTML = chosen.length ? chosen.map((g) => `<li>${text(g)}</li>`).join("") : `<li>Nenhuma peça selecionada</li>`;
+  const text = (g) => (g.prefix ? `${tn(`prefix.${g.key}`, g.prefix)} ${optName(state[g.key]).toLowerCase()}` : optName(state[g.key]));
+  $("#bar-list").innerHTML = chosen.length ? chosen.map((g) => `<li>${text(g)}</li>`).join("") : `<li>${t("list.empty")}</li>`;
 
   const total = chosen.reduce((sum, g) => sum + (state[g.key].price || 0), 0);
-  $("#bar-total").textContent = total ? brl(total) : "Sob consulta";
+  $("#bar-total").textContent = total ? brl(total) : t("price.consult");
 
   const next = $("#bar-next");
   const last = activeStep === BUILDER_STEPS.length - 1;
   const ready = GROUPS.filter((g) => g.required).every((g) => state[g.key]);
-  next.textContent = last ? "Pedir pelo WhatsApp" : "Próximo passo →";
+  next.textContent = last ? t("bar.order") : t("bar.next");
   next.classList.toggle("disabled", last && !ready);
   if (last && ready) {
-    const lines = chosen.map((g) => `- ${g.step.title} / ${g.label}: ${state[g.key].name}`).join("\n");
-    const msg = `Olá! Quero montar um relógio:\n${lines}\nTotal: ${$("#bar-total").textContent}`;
+    const lines = chosen.map((g) => `- ${stepTitle(g.step)} / ${groupLabel(g)}: ${optName(state[g.key])}`).join("\n");
+    const msg = `${t("wa.greeting")}\n${lines}\nTotal: ${$("#bar-total").textContent}`;
     next.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   } else next.removeAttribute("href");
 }
@@ -228,6 +232,13 @@ themeBtn.addEventListener("click", () => {
   paintToggle();
 });
 paintToggle();
+
+// ---------- Idioma ----------
+document.addEventListener("langchange", () => {
+  renderGrid(currentFilter);
+  renderBuilder();
+  update();
+});
 
 $("#year").textContent = new Date().getFullYear();
 renderGrid();

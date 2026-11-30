@@ -1,0 +1,226 @@
+// Traduções do site. pt é o idioma base: textos que vêm de data.js
+// (nomes de peças, etapas, grupos) já estão em pt e não precisam de entradas aqui.
+const I18N = {
+  pt: {
+    "meta.title": "Grand Rodolf | Relógios Personalizados",
+    "nav.catalog": "Catálogo",
+    "nav.build": "Monte o seu",
+    "nav.contact": "Contato",
+    "theme.toggle": "Alternar tema",
+    "hero.title": "Seu relógio, do seu jeito.",
+    "hero.sub": "Modelos prontos, montados por especialistas.",
+    "hero.start": "Começar a montar",
+    "hero.catalog": "Ver catálogo",
+    "catalog.title": "Catálogo",
+    "filter.all": "Todos",
+    "type.militar": "Militar",
+    "type.classic": "Classic",
+    "type.diver": "Diver",
+    "tool.zoom": "Ampliar",
+    "tool.reset": "Restaurar modelo padrão",
+    "viewer.empty": "Escolha as peças para começar",
+    "viewer.hint": "Clique numa peça para trocá-la · clique no relógio para ampliar",
+    "config.title": "Monte o seu relógio",
+    "config.sub": "Escolha cada detalhe e crie um modelo único, do seu jeito.",
+    "buildbar.title": "Seu relógio",
+    "buildbar.clear": "Limpar",
+    "bar.next": "Próximo passo →",
+    "bar.order": "Pedir pelo WhatsApp",
+    "footer.tag": "Relógios personalizados",
+    "lightbox.close": "Fechar",
+    "carousel.more": "Mais opções",
+    "price.consult": "Sob consulta",
+    "grid.empty": "Nenhum relógio{type} disponível no momento. Novos modelos em breve — fale conosco para encomendar o seu.",
+    "list.empty": "Nenhuma peça selecionada",
+    "wa.greeting": "Olá! Quero montar um relógio:",
+  },
+
+  en: {
+    "meta.title": "Grand Rodolf | Custom Watches",
+    "nav.catalog": "Catalog",
+    "nav.build": "Build yours",
+    "nav.contact": "Contact",
+    "theme.toggle": "Toggle theme",
+    "hero.title": "Your watch, your way.",
+    "hero.sub": "Ready-made models, assembled by specialists.",
+    "hero.start": "Start building",
+    "hero.catalog": "View catalog",
+    "catalog.title": "Catalog",
+    "filter.all": "All",
+    "type.militar": "Military",
+    "type.classic": "Classic",
+    "type.diver": "Diver",
+    "tool.zoom": "Zoom in",
+    "tool.reset": "Restore default model",
+    "viewer.empty": "Choose the parts to begin",
+    "viewer.hint": "Click a part to swap it · click the watch to zoom in",
+    "config.title": "Build your watch",
+    "config.sub": "Choose every detail and create a one-of-a-kind model, your way.",
+    "buildbar.title": "Your watch",
+    "buildbar.clear": "Clear",
+    "bar.next": "Next step →",
+    "bar.order": "Order via WhatsApp",
+    "footer.tag": "Custom watches",
+    "lightbox.close": "Close",
+    "carousel.more": "More options",
+    "price.consult": "Price on request",
+    "grid.empty": "No{type} watches available at the moment. New models coming soon — contact us to order yours.",
+    "list.empty": "No parts selected",
+    "wa.greeting": "Hi! I'd like to build a watch:",
+
+    "step.caixa.title": "Case",
+    "step.caixa.desc": "Choose the case model, finish and size.",
+    "step.dial.title": "Dial",
+    "step.dial.desc": "Choose your watch dial.",
+    "step.ponteiros.title": "Hands",
+    "step.ponteiros.desc": "Select the style and color of the hands.",
+    "step.pulseira.title": "Strap",
+    "step.pulseira.desc": "Choose your strap material.",
+
+    "group.caixa.modelo": "Model and finish",
+    "group.caixa.tamanho": "Size",
+    "group.dial.cor": "Dial",
+    "group.ponteiros.cor": "Hands",
+    "group.pulseira.modelo": "Strap",
+
+    "prefix.dial.cor": "Dial",
+    "prefix.ponteiros.cor": "Hands",
+    "prefix.pulseira.modelo": "Strap",
+
+    "opt.explorer-jateado": "Explorer stainless (blasted)",
+    "opt.explorer-escovado": "Explorer stainless (brushed)",
+    "opt.pilot-inox": "Pilot stainless",
+    "opt.alpinist-azul": "Alpinist blue",
+    "opt.alpinist-branco": "Alpinist white",
+    "opt.alpinist-preto": "Alpinist black",
+    "opt.alpinist-verde": "Alpinist green",
+    "opt.boder-black": "Boder black",
+    "opt.boder-branco": "Boder white",
+    "opt.boder-green": "Boder green",
+    "opt.boder-old-black": "Boder vintage black",
+    "opt.kaki-black-white": "Khaki black & white",
+    "opt.kaki-branco": "Khaki white",
+    "opt.kaki-green": "Khaki green",
+    "opt.kaki-old-azul": "Khaki vintage blue",
+    "opt.kaki-old-black": "Khaki vintage black",
+    "opt.couro-azul": "Navy blue leather",
+    "opt.couro-marrom": "Brown leather",
+    "opt.couro-desgastado": "Distressed brown leather",
+    "opt.couro-vintage": "Vintage brown leather",
+    "opt.couro-caramelo": "Tan leather",
+    "opt.couro-cinza": "Gray leather",
+    "opt.couro-verde": "Green leather",
+  },
+
+  es: {
+    "meta.title": "Grand Rodolf | Relojes Personalizados",
+    "nav.catalog": "Catálogo",
+    "nav.build": "Arma el tuyo",
+    "nav.contact": "Contacto",
+    "theme.toggle": "Cambiar tema",
+    "hero.title": "Tu reloj, a tu manera.",
+    "hero.sub": "Modelos listos, montados por especialistas.",
+    "hero.start": "Empezar a montar",
+    "hero.catalog": "Ver catálogo",
+    "catalog.title": "Catálogo",
+    "filter.all": "Todos",
+    "type.militar": "Militar",
+    "type.classic": "Clásico",
+    "type.diver": "Diver",
+    "tool.zoom": "Ampliar",
+    "tool.reset": "Restaurar modelo predeterminado",
+    "viewer.empty": "Elige las piezas para empezar",
+    "viewer.hint": "Haz clic en una pieza para cambiarla · haz clic en el reloj para ampliar",
+    "config.title": "Arma tu reloj",
+    "config.sub": "Elige cada detalle y crea un modelo único, a tu manera.",
+    "buildbar.title": "Tu reloj",
+    "buildbar.clear": "Limpiar",
+    "bar.next": "Siguiente paso →",
+    "bar.order": "Pedir por WhatsApp",
+    "footer.tag": "Relojes personalizados",
+    "lightbox.close": "Cerrar",
+    "carousel.more": "Más opciones",
+    "price.consult": "Consultar precio",
+    "grid.empty": "No hay relojes{type} disponibles por el momento. Nuevos modelos pronto — contáctanos para encargar el tuyo.",
+    "list.empty": "Ninguna pieza seleccionada",
+    "wa.greeting": "¡Hola! Quiero armar un reloj:",
+
+    "step.caixa.title": "Caja",
+    "step.caixa.desc": "Elige el modelo, el acabado y el tamaño de la caja.",
+    "step.dial.title": "Esfera",
+    "step.dial.desc": "Elige la esfera de tu reloj.",
+    "step.ponteiros.title": "Manecillas",
+    "step.ponteiros.desc": "Selecciona el estilo y el color de las manecillas.",
+    "step.pulseira.title": "Correa",
+    "step.pulseira.desc": "Elige el material de tu correa.",
+
+    "group.caixa.modelo": "Modelo y acabado",
+    "group.caixa.tamanho": "Tamaño",
+    "group.dial.cor": "Esfera",
+    "group.ponteiros.cor": "Manecillas",
+    "group.pulseira.modelo": "Correa",
+
+    "prefix.dial.cor": "Esfera",
+    "prefix.ponteiros.cor": "Manecillas",
+    "prefix.pulseira.modelo": "Correa",
+
+    "opt.explorer-jateado": "Explorer acero arenado",
+    "opt.explorer-escovado": "Explorer acero cepillado",
+    "opt.pilot-inox": "Pilot acero",
+    "opt.alpinist-azul": "Alpinist azul",
+    "opt.alpinist-branco": "Alpinist blanco",
+    "opt.alpinist-preto": "Alpinist negro",
+    "opt.alpinist-verde": "Alpinist verde",
+    "opt.boder-black": "Boder negro",
+    "opt.boder-branco": "Boder blanco",
+    "opt.boder-green": "Boder verde",
+    "opt.boder-old-black": "Boder vintage negro",
+    "opt.kaki-black-white": "Khaki blanco y negro",
+    "opt.kaki-branco": "Khaki blanco",
+    "opt.kaki-green": "Khaki verde",
+    "opt.kaki-old-azul": "Khaki vintage azul",
+    "opt.kaki-old-black": "Khaki vintage negro",
+    "opt.couro-azul": "Cuero azul marino",
+    "opt.couro-marrom": "Cuero marrón",
+    "opt.couro-desgastado": "Cuero marrón desgastado",
+    "opt.couro-vintage": "Cuero marrón vintage",
+    "opt.couro-caramelo": "Cuero caramelo",
+    "opt.couro-cinza": "Cuero gris",
+    "opt.couro-verde": "Cuero verde",
+  },
+};
+
+const LOCALES = { pt: "pt-BR", en: "en-US", es: "es-ES" };
+
+// Idioma ativo: escolha salva → idioma do navegador → pt
+let LANG = localStorage.getItem("lang") || (navigator.language || "pt").slice(0, 2).toLowerCase();
+if (!I18N[LANG]) LANG = "pt";
+
+// t(): string da UI (cai para pt se faltar a chave). tn(): cai no valor original (data.js já é pt).
+const t = (key, vars) => {
+  let s = I18N[LANG][key] ?? I18N.pt[key] ?? key;
+  if (vars) for (const k in vars) s = s.replaceAll(`{${k}}`, vars[k]);
+  return s;
+};
+const tn = (key, fallback) => I18N[LANG][key] ?? fallback;
+
+function applyI18n() {
+  document.documentElement.lang = LOCALES[LANG];
+  document.title = t("meta.title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => el.setAttribute("title", t(el.dataset.i18nTitle)));
+  const sel = document.getElementById("lang-select");
+  if (sel) sel.value = LANG;
+}
+
+function setLang(l) {
+  if (!I18N[l] || l === LANG) return;
+  LANG = l;
+  localStorage.setItem("lang", l);
+  applyI18n();
+  document.dispatchEvent(new Event("langchange"));
+}
+
+document.getElementById("lang-select")?.addEventListener("change", (e) => setLang(e.target.value));
+applyI18n();
